@@ -230,7 +230,7 @@ Units Perc_submergance = percent
 Units IceScore = integer
 
 '--- EXO2 Variables ---'
-Public EXO(21)
+Public EXO(22)
 Public EXO2(4) As String *72
 
 'Array definition
@@ -262,6 +262,7 @@ Alias EXO(18)=Temp_C
 Alias EXO(19)=Battery_v
 Alias EXO(20)=Cable_v
 Alias EXO(21)=Wiper_Current_ma
+Alias EXO(22)=Depth_m
 
 'Params not measured, but from SERC CRBasic
 'Alias EXO(3)=Chlorophyll_RFU
@@ -300,6 +301,7 @@ Units Battery_v = volts
 Units Cable_v= volts
 Units Wiper_Current_ma= ma
 Units TSS_MgL = mg/L 
+Units Depth_m = meters
 
 'Alias declaration EXO2 Sonde
 Alias EXO2(1) = sn
@@ -419,7 +421,7 @@ DataTable (ExoTable, Flag(8), -1)
   Sample(1,pH,IEEE4)
   Sample(1,pH_mv,IEEE4)
   Sample(1,Temp_C,IEEE4)
-  'Sample(1,Depth_m,IEEE4)
+  Sample(1,Depth_m,IEEE4)
   Sample(1, Battery_v,IEEE4)
   Sample(1, Cable_v,IEEE4)
   Sample(1, Wiper_Current_ma,IEEE4)
@@ -559,7 +561,7 @@ Scan (10, Sec, 6, 0)
         
         SerialOut (ComC7, "0" + CHR(13), "?Command", 3, 10)
         Delay (1, 500, mSec)
-        SerialOut (ComC7, "para 6 110 223 190 229 18 17 1 28 230 239" + CHR(13) + CHR(10), "", 1, 0)
+        SerialOut (ComC7, "para 6 110 223 190 229 18 17 1 28 230 239 22" + CHR(13) + CHR(10), "", 1, 0)
         Delay (1, 500, mSec)
         SerialOut (ComC7, "0" + CHR(13), "?Command", 3, 10)
         Delay (1, 500, mSec)
@@ -575,7 +577,7 @@ Scan (10, Sec, 6, 0)
         Sonde_data2 = Trim(Sonde_data2)
         
         SplitStr (EXO(1), Sonde_data, " ", 10, 0)
-        SplitStr (EXO(11), Sonde_data2, " ", 11, 0)
+        SplitStr (EXO(11), Sonde_data2, " ", 12, 0)
         
         SerialFlush (ComC7)
         'SerialClose (ComC7)
