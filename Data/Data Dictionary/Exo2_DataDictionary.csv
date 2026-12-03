@@ -1,0 +1,23 @@
+﻿CRBasic_VarName,Display_Name,Units,Definition,Notes
+Date,EXO2 Date,mmddyy,Date as returned by the EXO2 sonde.,
+Time,EXO2 Time,hhmmss,Time as returned by the EXO2 sonde. ,
+Conductivity,Conductivity,μS/cm,A measurement of water conductance from the drive and sense electrodes on the conductivity electrode.,"Note that the conductivity of solutions of ionic species is highly dependent on temperature, and the conductivity output is NOT compensated for temperature."
+FDOM_QSU,"fDOM, QSU",QSU,The fluorescent component of DOM (Dissolved Organic Matter) when exposed to near-ultraviolet (UV) light.,QSU = Quinine sulfate units.
+FDOM_RFU,"fDOM, RSU",RFU,The fluorescent component of DOM (Dissolved Organic Matter) when exposed to near-ultraviolet (UV) light.,RFU = Relative fluorescene units
+NLF_Conductivity,nLF Conductivity,μS/cm,The non-linear function (nLF) is defined by the ISO 7888 standard and is applicable for the temperature compensation of electrolytic conductivity of natural waters.,
+ODO_sat,"ODO, %Sat",%Sat,Raw Dissolved Oxygen reading corrected with temperature and local barometric pressure at the time of calibration.,
+ODO_local,"ODO, %Sat Local",%SatLocal,Raw Dissolved Oxygen reading corrected with temperature and % Sat output fixed to 100% regardless of barometric pressure entry.,
+ODO_MgL,"ODO, mg/L",mg/L,,
+Salinity_PPT,Salinity,ppt,Salinity is determined automatically from the sonde conductivity and temperature readings according to algorithms found in Standard Methods for the examination of Water and Wastewater (ed. 1989). ,
+Specific_Conductivity_uScm,Specific Conductance,μS/cm,The sonde uses the temperature and raw conductivity values associated with each determination to generate a specific conductance value compensated to 25C by default. ,
+TDS_mg_L,TDS,mg/L,Total Dissolved Solids,
+Turbidity_FNU,Turbidity,FNU,An indirect measurement of the suspended solid concentration in water.,FNU = Formazin nephelometric units.
+TSS_MgL,TSS,mg/L,Total Suspended Solids,
+Wiper_Position_mv,Wiper Position,Volts,Wiper position,
+pH,pH,pH,The acid and base characteristics of water.,
+pH_mv,"pH, mV",mV,The acid and base characteristics of water.,
+Temp_C,Temperature,Celsius,Water temperature.,
+Battery_v,Battery,Volts,Battery voltage,
+Cable_v,Cable External Power,Volts,External power,
+Wiper_Current_ma,Wiper Peak Current,mA,Wiper peak current,
+Depth_m,Depth,Meters,Water depth,EXO measures depth of water with a non-vented strain gauge. A differential strain gauge transducer measures pressure with one side of the transducer exposed to water and the other side exposed to a vacuum. EXO calculates depth from the pressure extered by the water column minus atmospheric pressure. 

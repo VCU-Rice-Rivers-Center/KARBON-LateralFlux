@@ -1,0 +1,24 @@
+﻿CRBasic_VarName,Display_Name,Units,Definition,Notes
+Record_RAD7,Record Number,###,Ranges from 001 to 999,
+Year_RAD7,Year,YY,Year as recorded by Rad7.,
+Month_RAD7,Month,MM,Month as recorded by Rad7.,
+Day_Rad7,Day,dd,Day as recorded by Rad7.,
+Hour_Rad7,Hour,hh,Hour as recorded by Rad7.,
+Minute_Rad7,Minute,mm,Minute as recorded by Rad7.,
+Total_Counts_Rad7,Total Counts,integer,Integer indicating total counts of radon recorded during test.,
+Live_Time_Rad7,Live Time,minutes,"The time that the detector was actively collecting data, expressed in minutes.",
+PER_TOT_A_Rad7,Percent of total counts in window A,percent,"The number of counts in the window as a percentage of the total counts in the spectrum. This tells you quickly where the majority of counts are: In the 3-minute radon peak (window A), or the long-lived radon peak (window C), etc.",These 4 windows will not always add up to 100% since counts can come into channels below or above these windows.
+PER_TOT_B_Rad7,Percent of total counts in window B,percent,"The number of counts in the window as a percentage of the total counts in the spectrum. This tells you quickly where the majority of counts are: In the 3-minute radon peak (window A), or the long-lived radon peak (window C), etc.",These 4 windows will not always add up to 100% since counts can come into channels below or above these windows.
+PER_TOT_C_Rad7,Percent of total counts in window C,percent,"The number of counts in the window as a percentage of the total counts in the spectrum. This tells you quickly where the majority of counts are: In the 3-minute radon peak (window A), or the long-lived radon peak (window C), etc.",These 4 windows will not always add up to 100% since counts can come into channels below or above these windows.
+PER_TOT_D_Rad7,Percent of total counts in window D,percent,"The number of counts in the window as a percentage of the total counts in the spectrum. This tells you quickly where the majority of counts are: In the 3-minute radon peak (window A), or the long-lived radon peak (window C), etc.",These 4 windows will not always add up to 100% since counts can come into channels below or above these windows.
+High_Voltage_Level_Rad7,High Voltage Level,Volts,Ranges from 2200V to 2300V,
+High_Voltage_Duty_Rad7,High Voltage Duty Cycle,percent,Ranges from 0-100%; typically 10-20%,
+Temp_sample_Rad7,Temperature,C,Internal temperature,
+RH_sample_Rad7,Relative Humidity of Sampled Air,percent,Relative humidity of sampled air,Should be kept below 10% for most accurate test.
+Leakage_Current_Rad7,Leakage Current,integer,Ranges from 0 to 255.,"Above 20 is cause for concern. Higher temperatures rdinarily cause this value to rise. Excessive leakage current will result in ""noise"" in the lower energy end of the spectrum, and will also cause broadening of the alpha peaks. "
+Battery_Volt_Rad7,Battery Voltage,Volts,Battery voltage.,Below 6.00V is a discharged battery. Does not affect accuracy of test but indicate need for recharge. 
+Pump_current_Rad7,Pump Current,mA,Pump current.,"Ranges from 0-260mA. Typically 40-180mA, depending on the pump. Higher than normal values indicate a clogged filter or other obstruction, or a faulty pump."
+Flags_Byte_Rad7,Flags Byte,integer,A number between 0 and 255 which expresses on data byte consisting of eight individual bits:,"Bits 0 and 1 indicate the pump state: either Off (0,0), On (0,1), Timed (1,0), or Grab (1,1). Bit 2 is not defined. Bit 3 indicates whether Thoron is On, in which case the thoron reading appears on the end-of-cycle printout. Bits 4 and 5 indicate the measurement type: either Radon in Air (0,0), Wat-40 (1,0) or Wat-250 (1,1). Bit 6 indicates whether the Rad7 is in Auto mode, meaning it changes from SNIFF to NORMAL after the first 3 hours. Bit 7 indicates whether the Rad7 is in SNIFF mode. "
+Radon_concentration_Rad7,Radon Concentration,Bq/m3,Radon concentration,"For lateral flux, with Mode = SNIFF, the Rad7 achieves rapid response to the changing radon levels by focusing on the 3-minute polonium-218 alpha peak, calculating the radon concentration on the basis of this peak alone."
+Radon_concentration_uncertainty_Rad7,Radon Concentration Uncertainty,Bq/m3,The two-sigma uncertainty of the radon concentration.,
+Units_Byt_Rad7,Units Byte,integer,This is a number between 0 and 255 which represents one data byte consisting of eight individual bits:,"Bits 0 and 1 indicate the concentration unit: either Bq/m3 (0,1), pCi/L (1,1), counter per minute (0,0), or total number of counts (1,0). Bit 2 through Bit 6 are not defined. Bit 7 indicate the temperature unit used on printer output, either Celsius (1) or Fahrenheit (0)."
