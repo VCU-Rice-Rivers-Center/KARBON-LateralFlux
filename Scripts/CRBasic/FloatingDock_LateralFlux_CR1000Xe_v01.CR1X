@@ -636,17 +636,29 @@ Scan (10, Sec, 6, 0)
         
       ' Send data command to Rad7 every 5 minutes
       If TimeIntoInterval (0, 5, min) Then
-        SerialOut (COMRS232,CHR(3) + CHR(13),"",3,10)
+		' Clear any leftover output from the buffer
+		SerialFlush (COMRS232)
+		
+		' Wake up the Rad7
+        SerialOut (COMRS232, CHR(3) + CHR(13), "", 3, 10)
         Delay (1, 500, mSec)
-        SerialOut (COMRS232,CHR(3) + "Test Com" + CHR(13),"",1,0)
-		    Delay (1, 20, Sec)
-		    SerialInRecord (COMRS232,String_RAD7,0,120,&H0D + ">",Rad7Bytes,100)
-		    SplitStr (Rad7raw(1),String_RAD7,",",23,5)
-		    SerialFlush (COMRS232)
+		
+		' Flush the wake up echo
+		SerialFlush (COMRS232)
+		
+		' Request latest run data 
+        SerialOut (COMRS232, "Data Com 00" + CHR(13), "", 1, 0)
+		Delay (1, 20, Sec)
+		
+		' Read in Rad7 record
+		SerialInRecord (COMRS232,String_RAD7,0,250,&H0D + ">",Rad7Bytes,100)
+		
+		' Parse numeric values directly into float array
+		SplitStr (Rad7(1),String_RAD7,",",23,0)
 
-        For k = 1 To 23
-          Rad7(k) = CTYPE(Rad7raw(k), Float)
-        Next k
+        ' For k = 1 To 23
+         ' Rad7(k) = CTYPE(Rad7raw(k), Float)
+        ' Next k
       EndIf
 	  NextScan
 EndProg
