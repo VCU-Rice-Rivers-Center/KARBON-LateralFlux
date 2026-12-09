@@ -104,7 +104,7 @@ Alias LI7810(14) = laser_t
 Alias LI7810(15) = residual
 Alias LI7810(16) = ringdown
 Alias LI7810(17) = thermal_enc_t
-Alias LI7810(18) = phase_error
+Alias LI7810(18) = phase_err
 Alias LI7810(19) = laser_t_shift
 Alias LI7810(20) = vin
 Alias LI7810(21) = cavity_p_sp
@@ -136,7 +136,7 @@ Alias LI7810(46) = evenodd_weight
 Alias LI7810(47) = evenodd_lin_weight
 Alias LI7810(48) = num_skipped_modes
 Alias LI7810(49) = pump_sp
-Alias LI7810(50) = pump_tach_phase
+Alias LI7810(50) = pump_tach_ph
 Alias LI7810(51) = chk
 
 Units (Seconds) = secs 'Whole seconds elapsed since the Unix epoch
