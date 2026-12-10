@@ -651,7 +651,7 @@ Scan (10, Sec, 6, 0)
 		Delay (1, 20, Sec)
 		
 		' Read in Rad7 record
-		SerialInRecord (COMRS232,String_RAD7,0,250,&H0D + ">",Rad7Bytes,100)
+		SerialInRecord (COMRS232,String_RAD7,0,108,&H0D + ">",Rad7Bytes,100)
 		
 		' Parse numeric values directly into float array
 		SplitStr (Rad7raw(),String_RAD7,",",23,5)
