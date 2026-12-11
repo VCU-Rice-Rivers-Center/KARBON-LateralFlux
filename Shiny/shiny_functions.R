@@ -1,5 +1,5 @@
 make_plot <- function(data, vars, start, end) {
-
+  print(names(vars))
   recent <- data %>%
     filter(
       as.Date(TIMESTAMP) >= start,

@@ -139,6 +139,38 @@ Alias LI7810(49) = pump_sp
 Alias LI7810(50) = pump_tach_ph
 Alias LI7810(51) = chk
 
+'Units (Seconds) = secs 'Whole seconds elapsed since the Unix epoch
+'Units (Nonseconds) = nsecs 'Fractional part of the timestamp, expressed in nanoseconds
+'Units (NDX) = index 'Instrument scan counter
+'Units (Diag) = diag 'Instrument diagnostic and operating status code
+'Units (H2O) = ppm 'Water vapor mole fraction
+'Units (H2) = ppm 'Hydrogen mle fraction on a dry-air basis.
+'Units (CH4) = ppm 'Methane mole fraction on a dry-air basis.
+'Units (cavity_p) = kPa 'Measured gas pressure inside the optical cavity.
+'Units (cavity_t) = C 'Measured temperature of the optical cavity.
+'Units (laser_phase_p) = kPa 'Measured pressure in the optical feedback phase adjsuter.
+'Units (laser_t) = C 'Measured laser temperature.
+'Units (ring_down_time) = µsecs 'Reported time constant for the decay of light in the optical cavity.
+'Units (thermal_enclosure_t) = C 'Temperature inside the enclosure around the optics.
+'Units (phase_error) = counts 'Internal phase-error signal used to indicate whether the laser is locked to the cavity modes.
+'Units (laser_t_shift) = C 'Shift from the factory-calibrated laser center wavelength, expressed on the laser temperature scale.
+'Units (input_voltage) = V 'Voltage supplied to the analyzer.
+'Units (cavity_p_sp) = kPa 'Target pressure for the optical cavity.
+'Units (board_t) = C 'Internal circuit-board temperature.
+'Units (case_t) = C 'Instrument case temperature.
+'Units (expfit_tau_rd1) = µsecs 'Decay time constant from an exponential fit to the first ring-down event.
+'Units (expfit_tau_rd2) = µsecs 'Decay time constant from an exponential fit to the second ring-down event.
+'Units (tec_sp) = C 'Temperature setpoint for the laser's thermoelectric cooler.
+'Units (phase_controller_output) = counts 'Output command from the optical feedback phase controller.
+'Units (measured_phase) = counts 'Measured phase signal in the controller's internal counts. 
+'Units (laser_phase_p_sp) = counts 'Setpoint for the laser phase-pressure control loop, expressed in the counts.
+'Units (num_peaks_in_win) = counts 'Number of peaks detected within the phase measurement window.
+'Units (post_ring_down_1_ignore_len) = counts 'Number of sampled points skipped after the first ring-down event during processing.
+'Units (ring_down_1_location) = counts 'Sample index of the first ring-down event within the scan
+'Units (cavity_heater_w) = W 'Electrical power delivered to the optical cavity heater.
+'Units (pump_sp) = counts 'Pump speed setpoint in internal controller counts.
+'Units (chk) = CHK 'Record checksum used to detect corrupted data.
+
 'Constants to convert unix time to local time
 'Public TimeLong7820 As Long
 Public TimeLong7810 As Long
@@ -230,7 +262,7 @@ Units Perc_submergance = percent
 Units IceScore = integer
 
 '--- EXO2 Variables ---'
-Public EXO(21)
+Public EXO(22)
 Public EXO2(4) As String *72
 
 'Array definition
@@ -262,6 +294,7 @@ Alias EXO(18)=Temp_C
 Alias EXO(19)=Battery_v
 Alias EXO(20)=Cable_v
 Alias EXO(21)=Wiper_Current_ma
+Alias EXO(22)=Depth_m
 
 'Params not measured, but from SERC CRBasic
 'Alias EXO(3)=Chlorophyll_RFU
@@ -281,15 +314,15 @@ Alias EXO(21)=Wiper_Current_ma
 'Unit declaration EXO2 Sonde
 Units Date = mmddyy
 Units Time = hhmmss
-Units Conductivity = uS/cm
+Units Conductivity = μS/cm
 Units FDOM_QSU = QSU
 Units FDOM_RFU = RFU
-Units NLF_conductivity = uS/cm 
+Units NLF_conductivity = μS/cm 
 Units ODO_sat = %Sat
 Units ODO_local = %SatLocal
 Units ODO_MgL = mg/L
 Units Salinity_PPT =ppt
-Units Specific_Conductivity_uScm =uS/cm
+Units Specific_Conductivity_uScm =μS/cm
 Units TDS_mg_L = mg/L
 Units Turbidity_FNU = FNU
 Units Wiper_Position_mv =mv
@@ -300,6 +333,7 @@ Units Battery_v = volts
 Units Cable_v= volts
 Units Wiper_Current_ma= ma
 Units TSS_MgL = mg/L 
+Units Depth_m = meters
 
 'Alias declaration EXO2 Sonde
 Alias EXO2(1) = sn
@@ -419,10 +453,10 @@ DataTable (ExoTable, Flag(8), -1)
   Sample(1,pH,IEEE4)
   Sample(1,pH_mv,IEEE4)
   Sample(1,Temp_C,IEEE4)
-  'Sample(1,Depth_m,IEEE4)
   Sample(1, Battery_v,IEEE4)
   Sample(1, Cable_v,IEEE4)
   Sample(1, Wiper_Current_ma,IEEE4)
+  Sample(1,Depth_m,IEEE4)
     
   Sample (1,sn,String)
   Sample (1,snn,String)
@@ -559,7 +593,7 @@ Scan (10, Sec, 6, 0)
         
         SerialOut (ComC7, "0" + CHR(13), "?Command", 3, 10)
         Delay (1, 500, mSec)
-        SerialOut (ComC7, "para 6 110 223 190 229 18 17 1 28 230 239" + CHR(13) + CHR(10), "", 1, 0)
+        SerialOut (ComC7, "para 6 110 223 190 229 18 17 1 28 230 239 22" + CHR(13) + CHR(10), "", 1, 0)
         Delay (1, 500, mSec)
         SerialOut (ComC7, "0" + CHR(13), "?Command", 3, 10)
         Delay (1, 500, mSec)
@@ -575,7 +609,7 @@ Scan (10, Sec, 6, 0)
         Sonde_data2 = Trim(Sonde_data2)
         
         SplitStr (EXO(1), Sonde_data, " ", 10, 0)
-        SplitStr (EXO(11), Sonde_data2, " ", 11, 0)
+        SplitStr (EXO(11), Sonde_data2, " ", 12, 0)
         
         SerialFlush (ComC7)
         'SerialClose (ComC7)
@@ -602,16 +636,28 @@ Scan (10, Sec, 6, 0)
         
       ' Send data command to Rad7 every 5 minutes
       If TimeIntoInterval (0, 5, min) Then
-        SerialOut (COMRS232,CHR(3) + CHR(13),"",3,10)
+		' Clear any leftover output from the buffer
+		SerialFlush (COMRS232)
+		
+		' Wake up the Rad7
+        SerialOut (COMRS232, CHR(3) + CHR(13), "", 3, 10)
         Delay (1, 500, mSec)
-        SerialOut (COMRS232,CHR(3) + "Test Com" + CHR(13),"",1,0)
-		    Delay (1, 20, Sec)
-		    SerialInRecord (COMRS232,String_RAD7,0,120,&H0D + ">",Rad7Bytes,100)
-		    SplitStr (Rad7raw(1),String_RAD7,",",23,5)
-		    SerialFlush (COMRS232)
+		
+		' Flush the wake up echo
+		SerialFlush (COMRS232)
+		
+		' Request latest run data 
+        SerialOut (COMRS232, "Data Com 00" + CHR(13), "", 1, 0)
+		Delay (1, 20, Sec)
+		
+		' Read in Rad7 record
+		SerialInRecord (COMRS232,String_RAD7,0,108,&H0D + ">",Rad7Bytes,100)
+		
+		' Parse numeric values directly into float array
+		SplitStr (Rad7raw(),String_RAD7,",",23,5)
 
         For k = 1 To 23
-          Rad7(k) = CTYPE(Rad7raw(k), Float)
+         Rad7(k) = CTYPE(Rad7raw(k), Float)
         Next k
       EndIf
 	  NextScan
