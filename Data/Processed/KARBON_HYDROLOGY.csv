@@ -1,4 +1,4 @@
-"TIMESTAMP","Water_depth_m","Flowrate_ms","Index_velocity_ms","Mean_velocity_ms"
+"TIMESTAMP","Water Depth (m)","Flow Rate (m/s)","Index Velocity (m/s)","Mean Velocity (m/s)"
 2026-12-09 15:45:00,0,0,0,0
 2026-12-09 15:48:00,NA,NA,NA,NA
 2026-12-09 15:51:00,1.816,0,-0.075,0
