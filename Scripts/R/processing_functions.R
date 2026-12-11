@@ -27,21 +27,43 @@ process_raw_data <- function(days_to_include = 100) {
   
   # Select columns for dashboard
   exo_cols <- c(
-    "DO_mgL", "FDOM_RFU", "Conductivity",
-    "DO_saturation", "Salinity_PPT", "TDS_mgL", "pH", "Temp_C"
+    "DO (mg/L)",
+    "fDOM (RFU)",
+    "Conductivity (μS/cm)", 
+    "DO (%Sat)",
+    "Salinity (ppt)",
+    "TDS (mg/L)",
+    "pH",
+    "Temperature (°C)",
+    "Depth (m)"
   )
   
   sontek_cols <- c(
-    "Water_depth_m", "Flowrate_ms", "Index_velocity_ms",
-    "Mean_velocity_ms"
+    "Water Depth (m)",
+    "Flow Rate (m/s)",
+    "Index Velocity (m/s)",
+    "Mean Velocity (m/s)"
   )
   
   flux_cols <- c(
-    "H2O_7810", "CH4_7810", "CellTemp_7810", "CellPres_7810",
-    "CO2_850","H2O_850","CellTemp_850","CellPres_850"
+    "7810 H2O (ppm)",
+    "7810 CH4 (ppm)",
+    "7810 Cavity Temperature (°C)",
+    "7810 Cavity Pressure (kPa)",
+    "7810 Input Voltage (V)",
+    "850 CO2 (ppm)",
+    "850 H2O (mmol/mol)",
+    "850 Cavity Temperature (°C)",
+    "850 Cavity Pressure (kPa)"
   )
+    
   
-  rad7_cols <- c("Relative_humidity_pct", "Radon_Bqm3", "Radon_error_Bqm3")
+  rad7_cols <- c(
+    "Relative Humidity (%)",
+    "Radon Concentration (Bq/m3)",
+    "Radon Concentration Uncertainty (Bq/m3)",
+    "Live Time (mins)"
+  )
   
   # Process data
   data_exo <- files_exo %>%
@@ -52,9 +74,14 @@ process_raw_data <- function(days_to_include = 100) {
       TIMESTAMP = ymd_hms(TIMESTAMP, tz = TIMEZONE)
     ) %>%
     rename(
-      DO_mgL = ODO_MgL,
-      DO_saturation = ODO_sat, 
-      TDS_mgL = TDS_mg_L
+      `DO (mg/L)` = ODO_MgL,
+      `fDOM (RFU)` = FDOM_RFU,
+      `Conductivity (μS/cm)` = Conductivity, 
+      `DO (%Sat)` = ODO_sat,
+      `Salinity (ppt)` = Salinity_PPT,
+      `TDS (mg/L)` = TDS_mg_L,
+      `Temperature (°C)` = Temp_C,
+      `Depth (m)` = Depth_m
     ) %>%
     select(all_of(c("TIMESTAMP", exo_cols))) %>%
     filter(as.Date(TIMESTAMP) > Sys.Date() - days(days_to_include))
@@ -67,10 +94,10 @@ process_raw_data <- function(days_to_include = 100) {
       TIMESTAMP = ymd_hms(TIMESTAMP, tz = TIMEZONE)
     ) %>%
     rename(
-      Water_depth_m = Water_depth,
-      Index_velocity_ms = Index_velocity,
-      Mean_velocity_ms = Mean_velocity,
-      Flowrate_ms = Flowrate
+      `Water Depth (m)` = Water_depth,
+      `Flow Rate (m/s)` = Flowrate,
+      `Index Velocity (m/s)` = Index_velocity,
+      `Mean Velocity (m/s)` = Mean_velocity
     ) %>%
     select(all_of(c("TIMESTAMP", sontek_cols))) %>%
     filter(as.Date(TIMESTAMP) > Sys.Date() - days(days_to_include))
@@ -83,9 +110,10 @@ process_raw_data <- function(days_to_include = 100) {
       TIMESTAMP = ymd_hms(TIMESTAMP, tz = TIMEZONE)
     ) %>%
     rename(
-      Relative_humidity_pct = RH_sample_Rad7,
-      Radon_Bqm3 = Radon_concentration_Rad7,
-      Radon_error_Bqm3 = Radon_concentration_uncertainty_Rad7
+      `Relative Humidity (%)` = RH_sample_Rad7,
+      `Radon Concentration (Bq/m3)` = Radon_concentration_Rad7,
+      `Radon Concentration Uncertainty (Bq/m3)` = Radon_concentration_uncertainty_Rad7,
+      `Live Time (mins)` = Live_Time_Rad7
     ) %>%
     select(all_of(c("TIMESTAMP", rad7_cols))) %>%
     filter(as.Date(TIMESTAMP) > Sys.Date() - days(days_to_include))
@@ -98,14 +126,15 @@ process_raw_data <- function(days_to_include = 100) {
       TIMESTAMP = ymd_hms(TIMESTAMP, tz = TIMEZONE)
     ) %>%
     rename(
-      H2O_7810 = H2O,
-      CH4_7810 = CH4,
-      CellPres_7810 = cavity_p, 
-      CellTemp_7810 = cavity_t,
-      CO2_850 = CO2_LI850,
-      H2O_850 = H2O_LI850,
-      CellTemp_850 = CellTemp_LI850,
-      CellPres_850 = CellPres_LI850
+      `7810 H2O (ppm)` = H2O,
+      `7810 CH4 (ppm)` = CH4,
+      `7810 Cavity Temperature (°C)` = cavity_t,
+      `7810 Cavity Pressure (kPa)` = cavity_p,
+      `7810 Input Voltage (V)` = vin,
+      `850 CO2 (ppm)` = CO2_LI850,
+      `850 H2O (mmol/mol)` = H2O_LI850,
+      `850 Cavity Temperature (°C)` = CellTemp_LI850,
+      `850 Cavity Pressure (kPa)` = CellPres_LI850
     ) %>%
     select(all_of(c("TIMESTAMP", flux_cols))) %>%
     filter(as.Date(TIMESTAMP) > Sys.Date() - days(days_to_include))

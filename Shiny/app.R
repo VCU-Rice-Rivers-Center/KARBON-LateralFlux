@@ -3,8 +3,10 @@
 ### Load Packages ###
 #####################
 
+# rsconnect::writeManifest(here("Shiny"))
+
 library(shiny)
-library(dplyr)
+library(tidyverse)
 library(bslib)
 library(plotly)
 library(ggplot2)
@@ -82,10 +84,17 @@ ui <- page_fluid(
                   h3("Variables:"),
                   checkboxGroupInput("exo_vars", label=NULL,
                                      choices = c(
-                                       "DO_mgL", "FDOM_RFU", "Conductivity",
-                                       "DO_saturation", "Salinity_PPT", "TDS_mgL", "pH", "Temp_C"
-                                     ), 
-                                     selected = c("FDOM_RFU", "Salinity_PPT")
+                                       "DO (mg/L)",
+                                       "fDOM (RFU)",
+                                       "Conductivity (μS/cm)", 
+                                       "DO (%Sat)",
+                                       "Salinity (ppt)",
+                                       "TDS (mg/L)",
+                                       "pH",
+                                       "Temperature (°C)",
+                                       "Depth (m)"
+                                     ),
+                                     selected = c("fDOM (RFU)", "Salinity (ppt)")
                   ), width = 3
                 ),
                 mainPanel(
@@ -103,10 +112,12 @@ ui <- page_fluid(
                   h3("Variables:"),
                   checkboxGroupInput("adcp_vars", label=NULL,
                                      choices = c(
-                                       "Water_depth_m", "Flowrate_ms", "Index_velocity_ms",
-                                       "Mean_velocity_ms"
+                                       "Water Depth (m)",
+                                       "Flow Rate (m/s)",
+                                       "Index Velocity (m/s)",
+                                       "Mean Velocity (m/s)"
                                      ),
-                                     selected = c("Water_depth_m", "Index_velocity_ms")
+                                     selected = c("Water Depth (m)", "Index Velocity (m/s)")
                   ), width = 3
                 ),
                 mainPanel(
@@ -124,10 +135,17 @@ ui <- page_fluid(
                   h3("Variables:"),
                   checkboxGroupInput("flux_vars", label=NULL,
                                      choices = c(
-                                       "H2O_7810", "CH4_7810", "CellPres_7810", "CellPres_7810",
-                                       "CO2_850","H2O_850","CellTemp_850","CellPres_850"
+                                       "7810 H2O (ppm)",
+                                       "7810 CH4 (ppm)",
+                                       "7810 Cavity Temperature (°C)",
+                                       "7810 Cavity Pressure (kPa)",
+                                       "7810 Input Voltage (V)",
+                                       "850 CO2 (ppm)",
+                                       "850 H2O (mmol/mol)",
+                                       "850 Cavity Temperature (°C)",
+                                       "850 Cavity Pressure (kPa)"
                                      ),
-                                     selected = c("CH4_7810", "CO2_850")
+                                     selected = c("7810 CH4 (ppm)", "850 CO2 (ppm)")
                   ), width = 3
               ),
               mainPanel(
@@ -144,10 +162,13 @@ ui <- page_fluid(
                   dateInput("rad7_end_date", "End date"),
                   h3("Variables:"),
                   checkboxGroupInput("rad7_vars", label=NULL,
-                                     choices = c(
-                                       "Relative_humidity_pct", "Radon_Bqm3", "Radon_error_Bqm3"
-                                     ),
-                                     selected = c("Radon_Bqm3", "Radon_error_Bqm3")
+                                     choices <- c(
+                                       "Relative Humidity (%)",
+                                       "Radon Concentration (Bq/m3)",
+                                       "Radon Concentration Uncertainty (Bq/m3)",
+                                       "Live Time (mins)"
+                                      ),
+                                     selected = c("Radon Concentration (Bq/m3)", "Radon Concentration Uncertainty (Bq/m3)")
                   ), width = 3
                 ),
                 mainPanel(
@@ -165,7 +186,6 @@ server <- function(input, output, session) {
   flux <- read_csv("https://raw.githubusercontent.com/VCU-Rice-Rivers-Center/KARBON-LateralFlux/refs/heads/create-yaml/Data/Processed/KARBON_FLUX.csv")
   adcp <- read_csv("https://raw.githubusercontent.com/VCU-Rice-Rivers-Center/KARBON-LateralFlux/refs/heads/create-yaml/Data/Processed/KARBON_HYDROLOGY.csv")
   rad7 <- read_csv("https://raw.githubusercontent.com/VCU-Rice-Rivers-Center/KARBON-LateralFlux/refs/heads/create-yaml/Data/Processed/KARBON_RADON.csv")
-  
 
   min_date <- min(c(exo$TIMESTAMP, flux$TIMESTAMP, adcp$TIMESTAMP, rad7$TIMESTAMP), na.rm = TRUE) %>% as_date()
   max_date <- max(c(exo$TIMESTAMP, flux$TIMESTAMP, adcp$TIMESTAMP, rad7$TIMESTAMP), na.rm = TRUE) %>% as_date()
