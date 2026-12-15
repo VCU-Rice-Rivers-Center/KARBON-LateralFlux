@@ -636,6 +636,8 @@ Scan (10, Sec, 6, 0)
         
       ' Send data command to Rad7 every 5 minutes
       If TimeIntoInterval (0, 5, min) Then
+	  
+		SerialOpen (ComRS232, 9600, 0, 0, 9999)
 		
 		' Wake up the Rad7
         SerialOut (COMRS232, CHR(3) + CHR(13), "", 3, 10)
